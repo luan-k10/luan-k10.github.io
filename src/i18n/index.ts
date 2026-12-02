@@ -44,6 +44,7 @@ export const ui = {
     nav: { label: 'Principal', resume: 'Currículo', home: 'Início' },
     switcher: { label: 'Read in English', short: 'EN' },
     theme: { label: 'Alternar modo escuro', title: 'Alternar tema' },
+    age: '{n} anos',
     site: {
       title: (name: string) => `${name} · Portfólio`,
       description:
@@ -57,6 +58,7 @@ export const ui = {
       current: 'Atualmente',
       education: 'Formação',
       mainTech: 'Principais tecnologias',
+      age: 'Idade',
       location: 'Localização',
       languages: 'Idiomas',
     },
@@ -118,6 +120,7 @@ export const ui = {
     nav: { label: 'Main', resume: 'Resume', home: 'Home' },
     switcher: { label: 'Ler em português', short: 'PT' },
     theme: { label: 'Toggle dark mode', title: 'Toggle theme' },
+    age: '{n} years old',
     site: {
       title: (name: string) => `${name} · Portfolio`,
       description:
@@ -131,6 +134,7 @@ export const ui = {
       current: 'Currently',
       education: 'Education',
       mainTech: 'Core technologies',
+      age: 'Age',
       location: 'Location',
       languages: 'Languages',
     },

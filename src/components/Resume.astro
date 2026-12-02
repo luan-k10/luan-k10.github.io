@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
+import Age from './Age.astro';
 import Icon from './Icon.astro';
 import { getProfile } from '../data/profile';
 import { getExperience } from '../data/experience';
@@ -35,6 +36,7 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
         <h1>{profile.name}</h1>
         <p class="role">{profile.headline}</p>
         <ul class="contact">
+          <li><Age birthDate={profile.birthDate} /></li>
           <li>{profile.location}</li>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.linkedin}>{display(profile.linkedin)}</a></li>

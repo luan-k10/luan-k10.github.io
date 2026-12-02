@@ -6,6 +6,8 @@ import { tr, type Lang, type Text } from '../i18n';
 const data = {
   name: 'Luan Kairo de Souza das Neves',
   shortName: 'Luan Kairo',
+  /** Data de nascimento (AAAA-MM-DD). Usada só para calcular a idade exibida. */
+  birthDate: '2003-05-13',
   headline: {
     pt: 'Desenvolvimento de Software · Análise de Dados · Suporte Técnico',
     en: 'Software Development · Data Analysis · Technical Support',
@@ -65,6 +67,14 @@ const data = {
     },
   ],
 };
+
+/** Idade completa em anos na data informada (padrão: hoje). */
+export function getAge(birthDate: string, today = new Date()): number {
+  const [year, month, day] = birthDate.split('-').map(Number);
+  const hadBirthday =
+    today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
+  return today.getFullYear() - year - (hadBirthday ? 0 : 1);
+}
 
 export function getProfile(lang: Lang) {
   return {
