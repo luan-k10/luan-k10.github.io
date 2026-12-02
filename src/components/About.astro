@@ -1,4 +1,5 @@
 ---
+import Age from './Age.astro';
 import { getExperience } from '../data/experience';
 import { getProfile } from '../data/profile';
 import { getLang, routes, useTranslations } from '../i18n';
@@ -55,6 +56,10 @@ const education = profile.education[0];
       <div>
         <dt>{t.about.mainTech}</dt>
         <dd>{profile.mainTech.join(', ')}</dd>
+      </div>
+      <div>
+        <dt>{t.about.age}</dt>
+        <dd><Age birthDate={profile.birthDate} /></dd>
       </div>
       <div>
         <dt>{t.about.location}</dt>

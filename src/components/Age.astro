@@ -1,0 +1,24 @@
+---
+// Idade calculada no build e recalculada no navegador, para não ficar
+// desatualizada entre um deploy e outro.
+import { getAge } from '../data/profile';
+import { getLang, useTranslations } from '../i18n';
+
+interface Props {
+  birthDate: string;
+}
+
+const { birthDate } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
+const [before, after] = t.age.split('{n}');
+---
+
+{before}<span data-birth-date={birthDate}>{getAge(birthDate)}</span>{after}
+
+<script>
+  import { getAge } from '../data/profile';
+
+  document.querySelectorAll<HTMLElement>('[data-birth-date]').forEach((el) => {
+    el.textContent = String(getAge(el.dataset.birthDate!));
+  });
+</script>
